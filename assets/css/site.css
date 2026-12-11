@@ -333,6 +333,11 @@ aside {
   top: 5.5rem;
 }
 aside h2 { font-size: 1.5rem; }
+aside:has(.site-display-ad:not(:empty)) { position: static; }
+.site-display-ad { width: 200px; margin: 1rem auto 0; }
+.site-display-ad:empty,
+.site-display-ad:has([data-ad-status="unfilled"]) { margin: 0; }
+.site-display-ad [data-ad-status="unfilled"] { display: none !important; }
 .recent-list { list-style: none; margin: 0; padding: 0; }
 .recent-list li { border-top: 1px solid var(--line); }
 .recent-list a {
@@ -377,6 +382,7 @@ aside h2 { font-size: 1.5rem; }
 .empty { text-align: center; color: var(--muted); padding: 2rem; }
 
 @media (max-width: 860px) {
+  .site-display-ad { display: none; }
   .layout.has-aside { grid-template-columns: 1fr; }
   aside { position: static; }
   .about-grid { grid-template-columns: 1fr; }
