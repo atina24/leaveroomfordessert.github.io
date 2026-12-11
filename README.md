@@ -140,3 +140,22 @@ If this work is still on the `redesign` branch, merge it to `main` when you are 
 - A recipe page shows the story, photos, tags, and Recent Posts
 - About still has Anita’s photo and note
 - Nothing mentions WordPress, email subscribe, archives, or the old blogroll
+
+## Analytics and optional ads
+
+Set `GA4_MEASUREMENT_ID` in `scripts/build_site.py` to the GA4 web stream ID for
+`leaveroomfordessert.com`, then rebuild. For basic traffic counts, start with
+enhanced measurement off. The integration omits query strings from the initial
+page view. Configure any applicable visitor consent before enabling the tag.
+After publishing, verify a visit in GA4 Realtime, then use Reports for views,
+users and traffic sources.
+
+To try ads, add `leaveroomfordessert.com` as a site in AdSense and verify ownership
+with the account-provided `ads.txt` at the repository root. Complete site review
+and applicable consent setup, keep Auto ads off and create a manual 200 × 200
+display ad unit. Set `ADSENSE_CLIENT` to the `ca-pub-…` ID and `ADSENSE_SLOT`
+to the numeric unit ID, then rebuild. The placement sits beneath Recent Posts
+on articles opened at widths above 860px. Clear `ADSENSE_SLOT` and rebuild to
+turn it off.
+
+The integrations run on the HTTPS host specified in `CNAME`.

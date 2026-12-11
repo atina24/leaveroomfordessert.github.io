@@ -21,6 +21,10 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "_posts"
 PAGES_DIR = ROOT / "_pages"
+SITE_HOST = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
+GA4_MEASUREMENT_ID = "G-KH7DSEV9EJ"
+ADSENSE_CLIENT = ""
+ADSENSE_SLOT = ""
 SKIP_DIRS = {
     "about",
     "recipes",
@@ -277,8 +281,9 @@ def nav(current: str) -> str:
     return "\n".join(links)
 
 
-def page_shell(title: str, description: str, current: str, main: str, aside: str = "", extra_js: str = "") -> str:
-    aside_html = f"<aside>{aside}</aside>" if aside else ""
+def page_shell(title: str, description: str, current: str, main: str, aside: str = "", extra_js: str = "", *, display_ad: bool = False) -> str:
+    ad = '<div class="site-display-ad" data-display-ad></div>' if display_ad and ADSENSE_CLIENT and ADSENSE_SLOT else ""
+    aside_html = f"<aside>{aside}{ad}</aside>" if aside else ""
     layout_class = "layout has-aside" if aside else "layout"
     js = '<script src="/assets/js/header.js"></script>' + ('<script src="/assets/js/site.js"></script>' if extra_js else "")
     return f"""<!DOCTYPE html>
@@ -292,7 +297,8 @@ def page_shell(title: str, description: str, current: str, main: str, aside: str
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/site.css?v=8">
+  <link rel="stylesheet" href="/assets/css/site.css?v=9">
+  <script defer src="/assets/js/site-services.js" data-host="{esc(SITE_HOST)}" data-analytics-id="{esc(GA4_MEASUREMENT_ID)}" data-ad-client="{esc(ADSENSE_CLIENT)}" data-ad-slot="{esc(ADSENSE_SLOT)}"></script>
   <link rel="shortcut icon" href="/favicon.ico">
 </head>
 <body>
@@ -470,7 +476,7 @@ def build() -> None:
   <nav class="pager">{prev}{nxt}</nav>
 </article>
 """
-        write(ROOT / post["slug"] / "index.html", page_shell(f'{post["title"]} — Leave Room for Dessert', post.get("excerpt") or post["title"], "", main, recent_aside(posts)))
+        write(ROOT / post["slug"] / "index.html", page_shell(f'{post["title"]} — Leave Room for Dessert', post.get("excerpt") or post["title"], "", main, recent_aside(posts), display_ad=True))
 
     # Tags
     tag_index_items = "".join(
